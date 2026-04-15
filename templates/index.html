@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgery Detection</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 60px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .genuine {
+            color: green;
+        }
+
+        .forged {
+            color: red;
+        }
+
+        img {
+            margin-top: 15px;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔍 Image Forgery Detection</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if image_path %}
+        <img src="/uploads/{{ image_path }}">
+    {% endif %}
+
+    {% if result %}
+        <div class="result {% if 'Forged' in result %}forged{% else %}genuine{% endif %}">
+            {{ result }}
+        </div>
+    {% endif %}
+
+    {% if confidence is not none %}
+    <div style="margin-top:10px; font-size:18px;">
+    Confidence: <b style="color:blue;">{{ confidence }}%</b>
+    {% endif %}
+</div>
+    {% if heatmap_path %}
+    <h3>Forgery Heatmap</h3>
+    <img src="/uploads/{{ heatmap_path }}">
+{% endif %}
+</body>
+</html>
